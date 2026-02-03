@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?🥰😍</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      margin-bottom: 1.5rem;
+      color: #e63946;
+    }
+    .buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    button {
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.08);
+    }
+    .yes {
+      background: #e63946;
+      color: white;
+    }
+    .no {
+      background: #f1f1f1;
+      color: #333;
+      position: relative;
+    }
+
+    /* hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall 3s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="buttons" id="buttons"></div>
+  </div>
+
+  <script>
+    const container = document.getElementById('buttons');
+    let noClickCount = 0;
+    const noLines = [
+      "No 🙄",
+      "Are you sure? 🥺",
+      "Come onnn 🥲",
+      "Pleaseee 😭",
+      "I'm crying now 😭😭",
+      "It's odowgu pararan here ooo😭😭",
+      "Why are you still clicking this 🤨😏",
+      "Okay,I will buy Cocoballs for you 🤭",
+      "Okay okay… YES 💖"
+    ];
+
+    function renderButtons() {
+      container.innerHTML = '';
+
+      const yesBtn = document.createElement('button');
+      yesBtn.textContent = 'Yes 💕';
+      yesBtn.className = 'yes';
+      yesBtn.onclick = celebrate;
+      container.appendChild(yesBtn);
+
+      const noBtn = document.createElement('button');
+      noBtn.textContent = noLines[Math.min(noClickCount, noLines.length - 1)];
+      noBtn.className = 'no';
+      noBtn.onclick = handleNo;
+      container.appendChild(noBtn);
+    }
+
+    function handleNo() {
+      const noBtn = document.querySelector('.no');
+      noClickCount++;
+
+      // float away
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = Math.random() * 80 + 'vw';
+      noBtn.style.top = Math.random() * 80 + 'vh';
+      noBtn.style.transform = `scale(${1 - noClickCount * 0.1})`;
+
+      if (noClickCount >= noLines.length - 1) {
+        setTimeout(celebrate, 700);
+      } else {
+        setTimeout(renderButtons, 350);
+      }
+    }
+
+    function celebrate() {
+      document.querySelector('.card').innerHTML = `
+        <h1>YAY!! 💘💘💘</h1>
+        <p>Best decision ever ❤️</p>
+      `;
+
+      for (let i = 0; i < 40; i++) {
+        createHeart();
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = Math.random() > 0.5 ? '💖' : '💘';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 16 + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 3000);
+    }
+
+    renderButtons();
+  </script>
+</body>
+</html>
